@@ -1,0 +1,149 @@
+[
+ {
+  "rule": "max",
+  "T": 4,
+  "acc": 8.4,
+  "spikes_per_img": 50569.659,
+  "sec": 0.7
+ },
+ {
+  "rule": "max",
+  "T": 8,
+  "acc": 9.2,
+  "spikes_per_img": 93000.569,
+  "sec": 1.3
+ },
+ {
+  "rule": "max",
+  "T": 16,
+  "acc": 15.6,
+  "spikes_per_img": 164675.858,
+  "sec": 2.6
+ },
+ {
+  "rule": "max",
+  "T": 32,
+  "acc": 40.65,
+  "spikes_per_img": 313016.144,
+  "sec": 5.3
+ },
+ {
+  "rule": "max",
+  "T": 64,
+  "acc": 78.4,
+  "spikes_per_img": 611790.3805,
+  "sec": 10.6
+ },
+ {
+  "rule": "max",
+  "T": 128,
+  "acc": 90.3,
+  "spikes_per_img": 1214414.3275,
+  "sec": 21.3
+ },
+ {
+  "rule": "max",
+  "T": 256,
+  "acc": 92.2,
+  "spikes_per_img": 2421446.1555,
+  "sec": 42.6
+ },
+ {
+  "rule": "p999",
+  "T": 4,
+  "acc": 17.55,
+  "spikes_per_img": 93919.476,
+  "sec": 0.7
+ },
+ {
+  "rule": "p999",
+  "T": 8,
+  "acc": 31.8,
+  "spikes_per_img": 177818.0985,
+  "sec": 1.3
+ },
+ {
+  "rule": "p999",
+  "T": 16,
+  "acc": 66.2,
+  "spikes_per_img": 343291.9905,
+  "sec": 2.7
+ },
+ {
+  "rule": "p999",
+  "T": 32,
+  "acc": 87.8,
+  "spikes_per_img": 677150.3535,
+  "sec": 5.3
+ },
+ {
+  "rule": "p999",
+  "T": 64,
+  "acc": 91.35,
+  "spikes_per_img": 1347832.8305,
+  "sec": 10.7
+ },
+ {
+  "rule": "p999",
+  "T": 128,
+  "acc": 92.45,
+  "spikes_per_img": 2690278.448,
+  "sec": 21.4
+ },
+ {
+  "rule": "p999",
+  "T": 256,
+  "acc": 92.6,
+  "spikes_per_img": 5375563.918,
+  "sec": 42.8
+ },
+ {
+  "rule": "lsq",
+  "T": 4,
+  "acc": 18.4,
+  "spikes_per_img": 92665.3245,
+  "sec": 0.7
+ },
+ {
+  "rule": "lsq",
+  "T": 8,
+  "acc": 32.2,
+  "spikes_per_img": 175343.564,
+  "sec": 1.3
+ },
+ {
+  "rule": "lsq",
+  "T": 16,
+  "acc": 64.35,
+  "spikes_per_img": 338226.067,
+  "sec": 2.7
+ },
+ {
+  "rule": "lsq",
+  "T": 32,
+  "acc": 87.7,
+  "spikes_per_img": 666781.6215,
+  "sec": 5.3
+ },
+ {
+  "rule": "lsq",
+  "T": 64,
+  "acc": 91.2,
+  "spikes_per_img": 1326818.709,
+  "sec": 10.7
+ },
+ {
+  "rule": "lsq",
+  "T": 128,
+  "acc": 92.5,
+  "spikes_per_img": 2647852.754,
+  "sec": 21.4
+ },
+ {
+  "rule": "lsq",
+  "T": 256,
+  "acc": 92.55,
+  "spikes_per_img": 5290354.039,
+  "sec": 42.8
+ }
+]

@@ -1,0 +1,358 @@
+{
+ "ann_ref_subset": {
+  "vgg_small": 93.18,
+  "resnet20": 92.12
+ },
+ "vgg_small": {
+  "max": {
+   "curve": [
+    {
+     "rule": "max",
+     "T": 4,
+     "acc": 11.2,
+     "spikes_per_img": 26145.306,
+     "sec": 1.4
+    },
+    {
+     "rule": "max",
+     "T": 8,
+     "acc": 11.8,
+     "spikes_per_img": 45810.769,
+     "sec": 2.7
+    },
+    {
+     "rule": "max",
+     "T": 16,
+     "acc": 16.15,
+     "spikes_per_img": 66758.2325,
+     "sec": 5.6
+    },
+    {
+     "rule": "max",
+     "T": 32,
+     "acc": 49.2,
+     "spikes_per_img": 115477.8815,
+     "sec": 12.2
+    },
+    {
+     "rule": "max",
+     "T": 64,
+     "acc": 84.9,
+     "spikes_per_img": 221936.0145,
+     "sec": 24.0
+    },
+    {
+     "rule": "max",
+     "T": 128,
+     "acc": 92.15,
+     "spikes_per_img": 438550.322,
+     "sec": 42.9
+    },
+    {
+     "rule": "max",
+     "T": 256,
+     "acc": 93.3,
+     "spikes_per_img": 873440.6895,
+     "sec": 90.4
+    }
+   ],
+   "ann_subset_acc": 93.18,
+   "T99": 256,
+   "spikes_at_T99": 873440.6895,
+   "T95": 128,
+   "spikes_at_T95": 438550.322
+  },
+  "p999": {
+   "curve": [
+    {
+     "rule": "p999",
+     "T": 4,
+     "acc": 31.2,
+     "spikes_per_img": 47936.892,
+     "sec": 1.4
+    },
+    {
+     "rule": "p999",
+     "T": 8,
+     "acc": 61.55,
+     "spikes_per_img": 84666.923,
+     "sec": 2.8
+    },
+    {
+     "rule": "p999",
+     "T": 16,
+     "acc": 87.25,
+     "spikes_per_img": 161645.375,
+     "sec": 5.6
+    },
+    {
+     "rule": "p999",
+     "T": 32,
+     "acc": 92.2,
+     "spikes_per_img": 318232.272,
+     "sec": 11.2
+    },
+    {
+     "rule": "p999",
+     "T": 64,
+     "acc": 93.05,
+     "spikes_per_img": 632646.9355,
+     "sec": 22.6
+    },
+    {
+     "rule": "p999",
+     "T": 128,
+     "acc": 93.55,
+     "spikes_per_img": 1262131.0035,
+     "sec": 45.3
+    },
+    {
+     "rule": "p999",
+     "T": 256,
+     "acc": 93.6,
+     "spikes_per_img": 2520990.538,
+     "sec": 90.4
+    }
+   ],
+   "ann_subset_acc": 93.18,
+   "T99": 64,
+   "spikes_at_T99": 632646.9355,
+   "T95": 32,
+   "spikes_at_T95": 318232.272
+  },
+  "lsq": {
+   "curve": [
+    {
+     "rule": "lsq",
+     "T": 4,
+     "acc": 27.75,
+     "spikes_per_img": 46929.233,
+     "sec": 1.4
+    },
+    {
+     "rule": "lsq",
+     "T": 8,
+     "acc": 59.65,
+     "spikes_per_img": 82359.244,
+     "sec": 2.8
+    },
+    {
+     "rule": "lsq",
+     "T": 16,
+     "acc": 86.05,
+     "spikes_per_img": 156872.1915,
+     "sec": 5.6
+    },
+    {
+     "rule": "lsq",
+     "T": 32,
+     "acc": 92.25,
+     "spikes_per_img": 308690.8665,
+     "sec": 11.2
+    },
+    {
+     "rule": "lsq",
+     "T": 64,
+     "acc": 92.95,
+     "spikes_per_img": 613482.2255,
+     "sec": 22.5
+    },
+    {
+     "rule": "lsq",
+     "T": 128,
+     "acc": 93.6,
+     "spikes_per_img": 1223835.6015,
+     "sec": 45.0
+    },
+    {
+     "rule": "lsq",
+     "T": 256,
+     "acc": 93.6,
+     "spikes_per_img": 2444354.0245,
+     "sec": 90.1
+    }
+   ],
+   "ann_subset_acc": 93.18,
+   "T99": 32,
+   "spikes_at_T99": 308690.8665,
+   "T95": 32,
+   "spikes_at_T95": 308690.8665
+  }
+ },
+ "resnet20": {
+  "max": {
+   "curve": [
+    {
+     "rule": "max",
+     "T": 4,
+     "acc": 8.4,
+     "spikes_per_img": 50569.659,
+     "sec": 0.7
+    },
+    {
+     "rule": "max",
+     "T": 8,
+     "acc": 9.2,
+     "spikes_per_img": 93000.569,
+     "sec": 1.3
+    },
+    {
+     "rule": "max",
+     "T": 16,
+     "acc": 15.6,
+     "spikes_per_img": 164675.858,
+     "sec": 2.6
+    },
+    {
+     "rule": "max",
+     "T": 32,
+     "acc": 40.65,
+     "spikes_per_img": 313016.144,
+     "sec": 5.3
+    },
+    {
+     "rule": "max",
+     "T": 64,
+     "acc": 78.4,
+     "spikes_per_img": 611790.3805,
+     "sec": 10.6
+    },
+    {
+     "rule": "max",
+     "T": 128,
+     "acc": 90.3,
+     "spikes_per_img": 1214414.3275,
+     "sec": 21.3
+    },
+    {
+     "rule": "max",
+     "T": 256,
+     "acc": 92.2,
+     "spikes_per_img": 2421446.1555,
+     "sec": 42.6
+    }
+   ],
+   "ann_subset_acc": 92.12,
+   "T99": 256,
+   "spikes_at_T99": 2421446.1555,
+   "T95": 128,
+   "spikes_at_T95": 1214414.3275
+  },
+  "p999": {
+   "curve": [
+    {
+     "rule": "p999",
+     "T": 4,
+     "acc": 17.55,
+     "spikes_per_img": 93919.476,
+     "sec": 0.7
+    },
+    {
+     "rule": "p999",
+     "T": 8,
+     "acc": 31.8,
+     "spikes_per_img": 177818.0985,
+     "sec": 1.3
+    },
+    {
+     "rule": "p999",
+     "T": 16,
+     "acc": 66.2,
+     "spikes_per_img": 343291.9905,
+     "sec": 2.7
+    },
+    {
+     "rule": "p999",
+     "T": 32,
+     "acc": 87.8,
+     "spikes_per_img": 677150.3535,
+     "sec": 5.3
+    },
+    {
+     "rule": "p999",
+     "T": 64,
+     "acc": 91.35,
+     "spikes_per_img": 1347832.8305,
+     "sec": 10.7
+    },
+    {
+     "rule": "p999",
+     "T": 128,
+     "acc": 92.45,
+     "spikes_per_img": 2690278.448,
+     "sec": 21.4
+    },
+    {
+     "rule": "p999",
+     "T": 256,
+     "acc": 92.6,
+     "spikes_per_img": 5375563.918,
+     "sec": 42.8
+    }
+   ],
+   "ann_subset_acc": 92.12,
+   "T99": 64,
+   "spikes_at_T99": 1347832.8305,
+   "T95": 32,
+   "spikes_at_T95": 677150.3535
+  },
+  "lsq": {
+   "curve": [
+    {
+     "rule": "lsq",
+     "T": 4,
+     "acc": 18.4,
+     "spikes_per_img": 92665.3245,
+     "sec": 0.7
+    },
+    {
+     "rule": "lsq",
+     "T": 8,
+     "acc": 32.2,
+     "spikes_per_img": 175343.564,
+     "sec": 1.3
+    },
+    {
+     "rule": "lsq",
+     "T": 16,
+     "acc": 64.35,
+     "spikes_per_img": 338226.067,
+     "sec": 2.7
+    },
+    {
+     "rule": "lsq",
+     "T": 32,
+     "acc": 87.7,
+     "spikes_per_img": 666781.6215,
+     "sec": 5.3
+    },
+    {
+     "rule": "lsq",
+     "T": 64,
+     "acc": 91.2,
+     "spikes_per_img": 1326818.709,
+     "sec": 10.7
+    },
+    {
+     "rule": "lsq",
+     "T": 128,
+     "acc": 92.5,
+     "spikes_per_img": 2647852.754,
+     "sec": 21.4
+    },
+    {
+     "rule": "lsq",
+     "T": 256,
+     "acc": 92.55,
+     "spikes_per_img": 5290354.039,
+     "sec": 42.8
+    }
+   ],
+   "ann_subset_acc": 92.12,
+   "T99": 64,
+   "spikes_at_T99": 1326818.709,
+   "T95": 32,
+   "spikes_at_T95": 666781.6215
+  }
+ }
+}
