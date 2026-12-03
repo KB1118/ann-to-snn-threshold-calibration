@@ -17,7 +17,7 @@ Baselines included: `max` (`MaxNorm`) and `p999` (99.9-percentile threshold bala
 - [`pipeline/splits_cifar10.json`](pipeline/splits_cifar10.json), [`pipeline/splits_cifar100.json`](pipeline/splits_cifar100.json): deterministic 1,000-image calibration indices (seed `2305642`) and 2,000-image gate preview indices (seed `2305643`).
 - [`pipeline/sanity_cifar10.json`](pipeline/sanity_cifar10.json), [`pipeline/sanity_cifar100.json`](pipeline/sanity_cifar100.json): `max` @ $T=256$ gate checks, $T \in \{8, 32\}$ previews, and `diagnose_snn_rates` logs for `lsq`.
 - `pipeline/sweep_{vgg_small,resnet20}_{cifar10,cifar100}_full.json`: per-model full-test sweep JSONs.
-- [`pipeline/fig_acc_vs_T.png`](pipeline/fig_acc_vs_T.png), [`pipeline/fig_acc_vs_spikes.png`](pipeline/fig_acc_vs_spikes.png), [`pipeline/fig_spikes_at_t99.png`](pipeline/fig_spikes_at_t99.png): report figures.
+- [`pipeline/fig_acc_vs_T.png`](pipeline/fig_acc_vs_T.png), [`pipeline/fig_acc_vs_spikes.png`](pipeline/fig_acc_vs_spikes.png), [`pipeline/fig_spikes_at_t99.png`](pipeline/fig_spikes_at_t99.png): report figures (regenerated cleanly from `results.json` via `python src/make_figures.py`).
 
 ## Archive: [`archive_subset/`](archive_subset/)
 

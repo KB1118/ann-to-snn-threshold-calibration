@@ -69,7 +69,24 @@ extra/                        PDF printouts from earlier runs
 
 ## Reproduce
 
-Run [`notebooks/nb5_pipeline.ipynb`](notebooks/nb5_pipeline.ipynb) on a Google Colab T4 GPU runtime (~1.5–2 hours end-to-end on 1× T4, or ~15–20 min faster if reusing CIFAR-10 `.pt` weights). Model `.pt` files are excluded by `.gitignore` and reproduced from seed `2305642`.
+**Environment:** Python 3.12, `PyTorch 2.14.1+cu130`, HuggingFace `datasets 4.8.5` (pinned in [`requirements.txt`](requirements.txt)), executed on **1× NVIDIA Tesla T4 GPU** (15 GB VRAM, Google Colab).
+
+**Random seeds & determinism:** Seed `2305642` initializes ANN training and the 1,000-image calibration split (`2305643` selects the 2,000-image sanity gate split). Given fixed trained weights and splits, both sequential calibration and SNN inference are 100% deterministic; seed variance applies only to ANN training.
+
+**Measured wall-clock runtime (~97 min total on 1× T4):** Data preloading ~40 s; CIFAR-100 ANN training ~80 s (`VGGSmall` + `ResNet20`, reusing CIFAR-10 checkpoints); calibration ~3.3 min (`46–52 s` per model); full-test sweep ($T = 4..512$) ~92.7 min.
+
+**Figure & table command map:**
+1. Run [`notebooks/nb5_pipeline.ipynb`](notebooks/nb5_pipeline.ipynb) top-to-bottom on a GPU runtime:
+   - **Cell 4** trains/evaluates all 4 ANNs $\to$ `ann_results_{cifar10,cifar100}.json`.
+   - **Cell 5** computes `max`, `p999`, and `lsq` scales $\to$ `scales_{cifar10,cifar100}.json`, `sanity_{cifar10,cifar100}.json`.
+   - **Cell 6** runs the single-pass full-test sweep $\to$ `sweep_{vgg_small,resnet20}_{cifar10,cifar100}_full.json`.
+   - **Cell 7** aggregates Tables I–II $\to$ `results.json`, `t99_summary.csv`, `accuracy_vs_T.csv`, `scales_summary.csv`.
+   - **Cell 8** generates Figs. 1–3 (`fig_acc_vs_T.png`, `fig_acc_vs_spikes.png`, `fig_spikes_at_t99.png`).
+2. To regenerate the publication-ready PNGs directly from [`results/pipeline/results.json`](results/pipeline/results.json) in ~2 s on CPU:
+   ```bash
+   pip install -r requirements.txt
+   python src/make_figures.py
+   ```
 
 ## Limitations
 

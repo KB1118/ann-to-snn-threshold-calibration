@@ -9,6 +9,13 @@
   - Sweeps $T \in \{4, 8, 16, 32, 64, 128, 256, 512\}$ in a single $T=512$ pass per `(dataset, model, rule)` on the full 10k test set, checkpointing after each run to `outputs/sweep_{arch}_{dataset}_full.json` so interrupted sessions resume automatically.
   - Aggregates `results.json`, CSV tables, and report figures, and packages `pipeline_outputs.zip`.
 
+### Cell-to-Artifact Map
+- **Cell 4:** ANN training/evaluation (`ann_results_cifar10.json`, `ann_results_cifar100.json`)
+- **Cell 5:** Baseline & sequential LSQ calibration + gates (`scales_*.json`, `sanity_*.json`)
+- **Cell 6:** Single-pass `T=4..512` sweep (`sweep_*_full.json`)
+- **Cell 7:** Table aggregation (`results.json`, `t99_summary.csv`, `accuracy_vs_T.csv`, `scales_summary.csv`)
+- **Cell 8:** Report figures (`fig_acc_vs_T.png`, `fig_acc_vs_spikes.png`, `fig_spikes_at_t99.png`; also regenerable via `python src/make_figures.py`)
+
 ## Development History (`dev/`)
 
 The [`dev/`](dev/) folder preserves the earlier 4-notebook development pipeline (`nb1_train_ann.ipynb`–`nb4_results.ipynb`), which ran on CIFAR-10 only, $T \le 256$, and a 2,000-image evaluation subset. Kept as development history; do not delete or mix its numbers with [`../results/pipeline/`](../results/pipeline/).

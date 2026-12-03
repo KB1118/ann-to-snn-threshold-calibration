@@ -1,0 +1,4 @@
+torch==2.14.1
+datasets==4.8.5
+numpy>=1.26
+matplotlib>=3.8
