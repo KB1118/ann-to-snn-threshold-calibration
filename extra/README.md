@@ -1,14 +1,8 @@
 # Extra
 
-PDF printouts of the executed Colab notebooks, kept as evidence of the runs that
-produced the results in `../results/`.
+PDF printouts of executed Colab notebooks kept as archival run evidence:
 
-- `nb2_conversion_calibration_v2.ipynb - Colab.pdf`, `...Colab1.pdf` - conversion,
-  calibration, and gates (two sessions).
-- `nb3_sweep.ipynb - Colab.pdf` - the full 42-point sweep with gates and figures.
+- `nb2_conversion_calibration_v2.ipynb - Colab.pdf`, `nb2_conversion_calibration_v2.ipynb - Colab1.pdf`: earlier development run (conversion, calibration, gates on the 2,000-image CIFAR-10 subset).
+- `nb3_sweep.ipynb - Colab.pdf`: earlier 42-point CIFAR-10 subset sweep.
 
-Note: these PDFs were produced by browser print-to-PDF; any numbers that disagree
-with the JSON files in `../results/` are print/OCR artifacts, and the JSONs win.
-
-Missing but worth adding: executed printouts of `nb1_train_ann.ipynb` and
-`nb4_results.ipynb`.
+Note: These PDFs correspond to the archived development run in [`../notebooks/dev/`](../notebooks/dev/) and [`../results/archive_subset/`](../results/archive_subset/). The authoritative final experiment is the executed [`../notebooks/nb5_pipeline.ipynb`](../notebooks/nb5_pipeline.ipynb) with outputs in [`../results/pipeline/`](../results/pipeline/). (A PDF printout of the executed `nb5_pipeline.ipynb` can be added here alongside the earlier PDFs if desired.)

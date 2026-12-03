@@ -1,67 +1,78 @@
 # ANN-to-SNN Threshold Calibration
 
-Student project studying the conversion of trained ANNs into spiking neural networks (SNNs) on CIFAR-10. Instead of the usual percentile heuristic for choosing conversion thresholds, we frame threshold balancing as a least-squares calibration problem and compare three scaling rules head to head:
+Conversion of trained artificial neural networks (ANNs) into integrate-and-fire spiking neural networks (SNNs) on CIFAR-10 and CIFAR-100, comparing percentile heuristics against explicit sequential least-squares threshold calibration.
 
-| Rule | Idea |
+## Scaling Rules
+
+All three rules share the exact same converted SNN simulator ([`src/snn_lib.py`](src/snn_lib.py)):
+
+| Rule | Method |
 |---|---|
-| `max` | classic max-norm scaling: divide each layer by its maximum activation |
-| `p999` | 99.9-percentile threshold balancing (the standard heuristic) |
-| `lsq` | bounded sequential least-squares calibration of the scales (this project's proposal) |
+| `max` | Classic max-norm scaling (`MaxNorm` in SpikingJelly's `ann2snn` converter): set each layer's scale $\lambda_l$ to the maximum calibration activation at site $l$. |
+| `p999` | 99.9-percentile threshold balancing — the same method SpikingJelly calls `RobustNorm` in its `ann2snn` converter (modes: `MaxNorm`, `RobustNorm` = 99.9%, scaling), taking the 99.9th percentile of positive activations per site. |
+| `lsq` | Sequential finite-$T$ least-squares calibration: propagates sequentially against already-converted preceding layers ($T_{\text{calib}} = 16$, candidate grid `[0.45..1.25] * p999` + closed-form LSQ refinement $\lambda_l^* = \sum a_l r_l / \sum r_l^2$ bounded to `[0.40x, 1.30x]` of `p999`). |
 
-Models: VGG-Small and ResNet-20, both trained to ~93% / ~92% on CIFAR-10.
+## Setup & Metrics
 
-## Metrics
+- **Models & Datasets:** `VGGSmall` (9 ReLU sites) and `ResNet20` (19 ReLU sites) on CIFAR-10 and CIFAR-100 (4 ANNs total).
+- **Timestep Sweep:** $T \in \{4, 8, 16, 32, 64, 128, 256, 512\}$ evaluated on the **full 10,000-image test set** per dataset (single-pass $T=512$ snapshot; bit-identical to separate runs).
+- **Metrics:**
+  - **Accuracy vs $T$** across $T = 4..512$.
+  - **$T_{99}$ / $T_{95}$:** smallest $T$ reaching 99% / 95% of the ANN's full-test accuracy (single consistent full-test convention).
+  - **Spikes per image at matched accuracy ($T_{99}$, $T_{95}$):** total spike count across all spiking sites per classified image, serving as the energy proxy.
 
-- **Accuracy vs timesteps T**: how fast does the SNN approach the ANN as the simulation runs longer?
-- **T99**: the smallest T at which the SNN reaches 99% of the ANN's accuracy.
-- **Spikes per image at T99**: the number of spikes fired per classified image. On neuromorphic hardware, energy scales with spike count, so we report it alongside T99. Most papers report only T; reporting both is the main contribution here.
+## Key Results
 
-## Key results
+ANN full-test reference accuracies ([`results/pipeline/ann_results_cifar10.json`](results/pipeline/ann_results_cifar10.json), [`results/pipeline/ann_results_cifar100.json`](results/pipeline/ann_results_cifar100.json)):
+- **CIFAR-10:** `vgg_small` **93.18%** ($T_{99}$ target 92.25%, $T_{95}$ target 88.52%), `resnet20` **92.12%** ($T_{99}$ target 91.20%, $T_{95}$ target 87.51%)
+- **CIFAR-100:** `vgg_small` **73.69%** ($T_{99}$ target 72.95%, $T_{95}$ target 70.01%), `resnet20` **68.73%** ($T_{99}$ target 68.04%, $T_{95}$ target 65.29%)
 
-ANN reference accuracies (full test set): VGG-Small **93.18%**, ResNet-20 **92.12%**. On the fixed 2000-image evaluation subset: 93.65% / 92.70%. T99 is reported under both reference conventions in `results/nb4/t99_summary.csv`; the table below uses the self-consistent **subset** convention.
+Summary at matched accuracy ([`results/pipeline/results.json`](results/pipeline/results.json), [`results/pipeline/t99_summary.csv`](results/pipeline/t99_summary.csv)):
 
-| Model | Rule | T99 | spikes/img at T99 |
-|---|---|---|---|
-| VGG-Small | max | 256 | 873,441 |
-| VGG-Small | p999 | 64 | 632,647 |
-| VGG-Small | lsq | 64 | 613,482 |
-| ResNet-20 | max | 256 | 2,421,446 |
-| ResNet-20 | p999 | 128 | 2,690,278 |
-| ResNet-20 | lsq | 128 | 2,647,853 |
+| Dataset | Model | ANN Acc | Rule | $T_{99}$ | Spikes/img @ $T_{99}$ | $T_{95}$ | Spikes/img @ $T_{95}$ |
+|---|---|---:|---|---:|---:|---:|---:|
+| CIFAR-10 | `vgg_small` | 93.18% | `max` | 256 | 873,226 | 128 | 438,438 |
+| CIFAR-10 | `vgg_small` | 93.18% | `p999` | 64 | 632,998 | 32 | 318,429 |
+| CIFAR-10 | `vgg_small` | 93.18% | `lsq` | 64 | 727,963 | 16 | 184,977 |
+| CIFAR-10 | `resnet20` | 92.12% | `max` | 256 | 2,418,891 | 128 | 1,213,156 |
+| CIFAR-10 | `resnet20` | 92.12% | `p999` | 128 | 2,687,648 | 64 | 1,346,544 |
+| CIFAR-10 | `resnet20` | 92.12% | `lsq` | 64 | 1,531,332 | 32 | 768,196 |
+| CIFAR-100 | `vgg_small` | 73.69% | `max` | 256 | 1,179,858 | 128 | 592,217 |
+| CIFAR-100 | `vgg_small` | 73.69% | `p999` | 64 | 849,306 | 32 | 427,408 |
+| CIFAR-100 | `vgg_small` | 73.69% | `lsq` | 64 | 949,909 | 32 | 477,802 |
+| CIFAR-100 | `resnet20` | 68.73% | `max` | 256 | 2,854,023 | 128 | 1,431,699 |
+| CIFAR-100 | `resnet20` | 68.73% | `p999` | 128 | 2,872,423 | 64 | 1,439,433 |
+| CIFAR-100 | `resnet20` | 68.73% | `lsq` | 256 | 6,602,743 | 64 | 1,654,684 |
 
-Honest findings:
+### Honest Findings
 
-1. **lsq converges to percentile-like scales.** The calibration lands within 1.01–1.14x of the p999 scales, and the accuracy curves are nearly identical. The bounded least-squares problem does not beat the percentile heuristic on accuracy.
-2. **lsq is consistently cheaper on spikes.** At every T, lsq fires 2.1–3.0% fewer spikes per image than p999 on VGG-Small and 1.3–1.6% fewer on ResNet-20, at equal or slightly better accuracy. It weakly Pareto-dominates p999 on the accuracy-vs-spikes plot.
-3. **max-norm is a latency problem, not an energy problem.** It needs T=256 to reach T99 (4x the timesteps of lsq on both models). Its spike count at matched accuracy is 1.42x lsq on VGG-Small but ~10% lower on ResNet-20: low firing rates, just far too slow to resolve them.
-4. **Knife-edge caveat.** Under the full-test reference, VGG lsq appears to reach T99 at T=32 (it scored 92.25 against a 92.25 target). Under the stricter subset reference it is T=64, tied with p999. Both conventions are reported, and the subset one is preferred.
+1. **`lsq` consistently improves low-latency accuracy ($T \le 32$).** By choosing tighter per-site thresholds (`0.82x–1.00x` of `p999` on CIFAR-10, `0.75x–0.94x` on CIFAR-100), `lsq` outperforms `p999` across all four models at $T \in \{4, 8, 16, 32\}$: +4.1 to +15.2 pp at $T=4..16$, cutting $T_{95}$ in half on both CIFAR-10 models (`vgg_small`: $32 \to 16$ with 41.91% fewer spikes; `resnet20`: $64 \to 32$ with 42.95% fewer spikes).
+2. **`lsq` cuts $T_{99}$ in half on CIFAR-10 ResNet-20 (and cuts $T_{99}$ spikes by 43.02%).** On CIFAR-10 `resnet20`, `lsq` reaches $T_{99}$ at $T=64$ (91.36%) vs $T=128$ for `p999` (91.04% at $T=64$, missing the 91.20% target), reducing matched-accuracy energy from 2,687,648 to 1,531,332 spikes/img.
+3. **Tighter scales cost more spikes per timestep.** At equal $T$, `lsq` fires 9.04%–15.11% more spikes per image than `p999`. Consequently, when `lsq` ties `p999` on $T_{99}$ (`vgg_small` on both datasets at $T_{99}=64$), `p999` is 11.85%–15.00% cheaper in total spikes.
+4. **High-$T$ clipping trade-off on CIFAR-100 ResNet-20.** On 100-class `resnet20`, `lsq` beats `p999` by +7.08 pp at $T=8$ and +7.29 pp at $T=16$, but tail clipping caps its $T=128$ accuracy at 68.02%—0.02 pp below the 68.04% $T_{99}$ target—pushing its discrete $T_{99}$ to $T=256$ (68.22%) vs $T=128$ (68.64%) for `p999`.
+5. **`max`-norm is slow to converge.** `max` requires $T_{99}=256$ across all four model/dataset pairs (2×–4× the latency of `p999`/`lsq`), though its low firing rate yields competitive total spikes at $T_{99}$ on `resnet20`.
 
-## Repository layout
+## Repository Layout
 
+```text
+notebooks/
+  nb5_pipeline.ipynb          primary executed pipeline (CIFAR-10 + CIFAR-100, T=4..512, 10k test set)
+  dev/                        earlier CIFAR-10 2000-image subset notebooks (nb1..nb4)
+src/
+  snn_lib.py                  shared ANN definitions, SNN simulator, baselines, and sequential LSQ
+results/
+  pipeline/                   final JSON/CSV outputs and report figures (single source of truth)
+  archive_subset/             earlier subset run outputs (not comparable to pipeline/)
+report/                       report writer guide and verified summary
+extra/                        PDF printouts from earlier runs
 ```
-notebooks/   the four Colab notebooks, executed with outputs visible
-src/         snn_lib.py, the verified conversion + simulation library
-results/     all JSON/CSV/PNG outputs, one folder per notebook
-report/      report support material (see report/README.md)
-extra/       PDF printouts of the executed notebooks as evidence
-```
-
-Model weights (`.pt`) are deliberately excluded via `.gitignore`; NB1 reproduces them from seed 2305642.
 
 ## Reproduce
 
-Run the notebooks in order on a GPU runtime (Colab T4 is enough). Each notebook writes an `nbX_outputs.zip` that the next notebook asks you to upload, so no Drive or shared storage is needed:
-
-1. `notebooks/nb1_train_ann.ipynb` - train the two ANNs, record reference accuracies.
-2. `notebooks/nb2_conversion_calibration.ipynb` - conversion, the three scaling rules, calibration, sanity gates.
-3. `notebooks/nb3_sweep.ipynb` - the sweep: 2 models x 3 rules x T in {4..256}, checkpointed and resumable.
-4. `notebooks/nb4_results.ipynb` - final tables under both reference conventions, figures, `results.json`.
-
-Total compute after training: roughly 25 minutes on a T4.
+Run [`notebooks/nb5_pipeline.ipynb`](notebooks/nb5_pipeline.ipynb) on a Google Colab T4 GPU runtime (~1.5–2 hours end-to-end on 1× T4, or ~15–20 min faster if reusing CIFAR-10 `.pt` weights). Model `.pt` files are excluded by `.gitignore` and reproduced from seed `2305642`.
 
 ## Limitations
 
-- One dataset (CIFAR-10) and two small architectures; findings may not transfer.
-- SNN accuracy is evaluated on a fixed 2000-image test subset (deterministic, identical across notebooks), not the full 10k test set.
-- Spike count is a proxy for energy; it ignores synaptic fan-out and per-spike cost differences between layers and hardware.
-- The lsq calibration uses only 1000 calibration images and T_calib=128.
+- Evaluated on CIFAR-10 and CIFAR-100 with two compact architectures (`VGGSmall`, `ResNet20`); results may differ on larger ImageNet-scale networks or deeper ResNets.
+- Total spike count is an energy proxy that ignores synaptic fan-out, memory access, and layer-dependent hardware costs.
+- Calibration uses a fixed 1,000-image subset of the training set and single calibration horizon $T_{\text{calib}} = 16$.

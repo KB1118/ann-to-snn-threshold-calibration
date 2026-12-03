@@ -1,0 +1,19 @@
+{
+  "dataset": "cifar100",
+  "config": {
+    "epochs": 100,
+    "batch_size": 128,
+    "lr": 0.1,
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "seed": 2305642
+  },
+  "models": {
+    "vgg_small": {
+      "accuracy_pct": 73.69
+    },
+    "resnet20": {
+      "accuracy_pct": 68.73
+    }
+  }
+}
